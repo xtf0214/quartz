@@ -251,6 +251,21 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 
       document.head.appendChild(rybbitScript);
     `)
+  } else if (cfg.analytics?.provider === "baidu") {
+    console.log("添加百度统计信息")
+    componentResources.afterDOMLoaded.push(`
+      const baiduScript = document.createElement("script");
+      baiduScript.innerHTML = \`
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "${cfg.analytics.scriptUrl}";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+      \`;
+      document.head.appendChild(baiduScript);
+    `)
   }
 
   if (cfg.enableSPA) {

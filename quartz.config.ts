@@ -13,7 +13,8 @@ const config: QuartzConfig = {
     enableSPA: true,
     enablePopovers: true,
     analytics: {
-      provider: "plausible",
+      provider: "baidu",
+      scriptUrl: "https://hm.baidu.com/hm.js?41aea11f1b1e1e2640f3ce7079e80b1a",
     },
     locale: "zh-CN",
     baseUrl: "quartz.tph.fan",
